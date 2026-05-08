@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxpress Detailing - Premium Car Detailing Services in South Melbourne</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f3f4f6; --bg2: #ffffff; --bg3: #eceef1;
+  --border: rgba(17,17,17,0.1); --border-hover: rgba(17,17,17,0.22);
+  --text: #121212; --muted: #555; --muted2: #747474;
+  --tag: rgba(17,17,17,0.06);
+  --nav-bg: rgba(255,255,255,0.78);
+  --nav-bg-strong: rgba(255,255,255,0.92);
+  --hero-tag-bg: rgba(255,255,255,0.7);
+  --hero-tag-border: rgba(17,17,17,0.14);
+  --hero-tag-text: rgba(17,17,17,0.9);
+  --nav-top: 16px;
+  --nav-height: 64px;
+}
+body.dark-mode {
+  --bg: #0C0C0C; --bg2: #111111; --bg3: #161616;
+  --border: rgba(255,255,255,0.07); --border-hover: rgba(255,255,255,0.14);
+  --text: #F0F0F0; --muted: #666; --muted2: #444;
+  --tag: rgba(255,255,255,0.06);
+  --nav-bg: rgba(12,12,12,0.78);
+  --nav-bg-strong: rgba(12,12,12,0.92);
+  --hero-tag-bg: rgba(12,12,12,0.7);
+  --hero-tag-border: rgba(255,255,255,0.18);
+  --hero-tag-text: rgba(255,255,255,0.9);
+}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Satoshi', sans-serif; font-weight: 300; line-height: 1.6; overflow-x: hidden; }
+body.site-preloading { overflow: hidden; }
+
+.preload-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity 0.45s ease;
+}
+.preload-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, #0a0a0a 0%, #050505 100%);
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.preload-panel.top { top: 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.preload-panel.bottom { bottom: 0; border-top: 1px solid rgba(255,255,255,0.06); }
+.preload-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: #f0f0f0;
+}
+.preload-percent {
+  font-family: 'Satoshi', sans-serif;
+  font-size: clamp(48px, 9vw, 88px);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -2px;
+}
+.preload-label {
+  margin-top: 14px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(240,240,240,0.6);
+}
+.preload-overlay.opening .preload-panel.top { transform: translateY(-102%); }
+.preload-overlay.opening .preload-panel.bottom { transform: translateY(-102%); }
+.preload-overlay.done { opacity: 0; pointer-events: none; }
+
+nav { position: fixed; top: var(--nav-top); left: 50%; width: calc(100% - 32px); transform: translateX(-50%); z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 32px; height: var(--nav-height); border: 1px solid var(--border); border-radius: 14px; background: var(--nav-bg); backdrop-filter: blur(16px); transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+nav.nav-scrolled { width: 520px; background: var(--nav-bg-strong); }
+nav.nav-scrolled .nav-links { display: none; }
+.nav-logo { display: inline-flex; align-items: center; }
+.nav-logo img { height: 12px; width: auto; display: block; }
+.logo-dark { display: none !important; }
+body.dark-mode .logo-light { display: none !important; }
+body.dark-mode .logo-dark { display: block !important; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-cta { font-size: 13px; font-family: 'Satoshi', sans-serif; padding: 9px 20px; background: var(--text); color: var(--bg); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: opacity 0.2s; }
+.nav-cta:hover { opacity: 0.85; }
+.nav-burger {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.nav-mobile-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: min(280px, calc(100vw - 24px));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(14px);
+  padding: 12px;
+  z-index: 220;
+}
+.nav-mobile-actions { display: flex; flex-direction: column; gap: 10px; }
+.nav-mobile-actions .nav-cta { width: 100%; }
+.nav-mobile-actions .nav-cta {
+  background: #121212;
+  color: #f3f4f6;
+}
+body.dark-mode .nav-mobile-menu { background: rgba(12,12,12,0.95); }
+body.dark-mode .service-expand,
+body.dark-mode .service-expand p,
+body.dark-mode .service-expand li,
+body.dark-mode .service-expand span { color: rgba(240,240,240,0.84) !important; }
+body.dark-mode .nav-mobile-actions .nav-cta {
+  background: #F0F0F0;
+  color: #0C0C0C;
+}
+nav.mobile-open .nav-mobile-menu { display: block; }
+
+.hero { height: calc(100vh - (var(--nav-top) + var(--nav-height) + 32px)); margin: calc(var(--nav-top) + var(--nav-height) + 16px) 16px 16px; border-radius: 24px; padding: 64px 48px 0; display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid var(--border); position: relative; overflow: hidden; }
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.15) 70%, rgba(0,0,0,0) 100%),
+    linear-gradient(90deg, rgba(12,12,12,0.62) 0%, rgba(12,12,12,0.4) 45%, rgba(12,12,12,0.58) 100%),
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(255,255,255,0.03) 0%, transparent 70%),
+    url("assets/hero-bg.png");
+  background-size: cover, cover, auto, cover;
+  background-position: center, center, center, center;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  z-index: 0;
+  pointer-events: none;
+}
+.hero-tag, .hero-content { position: relative; z-index: 1; }
+.hero-tag { position: relative; left: 0; display: inline-flex; align-items: center; justify-content: flex-start; width: fit-content; gap: 8px; background: rgba(12,12,12,0.7); border: 1px solid rgba(255,255,255,0.18); border-radius: 100px; padding: 6px 14px; font-size: 12px; color: rgba(255,255,255,0.9); margin-bottom: 32px; text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
+.hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
+.hero-content { padding: 0 0 80px; max-width: 900px; }
+.hero-eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: rgba(240,240,240,0.62); margin-bottom: 28px; font-weight: 400; }
+.hero-h1 { font-family: 'Satoshi', sans-serif; font-size: clamp(56px, 7.5vw, 104px); font-weight: 500; line-height: 0.92; letter-spacing: -4px; color: #F0F0F0; margin-bottom: 40px; }
+.hero-h1 em { font-style: normal; color: rgba(240,240,240,0.68); }
+.hero-sub { font-size: 16px; color: rgba(240,240,240,0.72); line-height: 1.7; max-width: 480px; margin-bottom: 48px; font-weight: 400; }
+.hero-actions { display: flex; gap: 12px; }
+.btn-white { padding: 12px 28px; background: var(--text); color: var(--bg); font-size: 14px; font-weight: 500; border: none; border-radius: 8px; cursor: pointer; font-family: 'Satoshi', sans-serif; transition: opacity 0.2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.btn-white:hover { opacity: 0.88; }
+.btn-outline { padding: 12px 28px; background: transparent; color: var(--muted); font-size: 14px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-family: 'Satoshi', sans-serif; transition: all 0.2s; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.btn-outline:hover { border-color: var(--border-hover); color: var(--text); }
+.hero .btn-white { background: #F0F0F0; color: #0C0C0C; }
+.hero .btn-outline { color: rgba(240,240,240,0.78); border-color: rgba(255,255,255,0.16); }
+.hero .btn-outline:hover { border-color: rgba(255,255,255,0.14); color: #F0F0F0; }
+
+.hero-stats { display: flex; gap: 48px; justify-content: center; }
+.hero-stats-section { border-bottom: none; }
+.hero-stats-wrap { max-width: 1200px; margin: 0 auto; padding: 0 48px 24px; }
+.hero-stat { flex: 1; padding: 8px 0; border-right: none; text-align: center; }
+.stat-n { font-family: 'Satoshi', sans-serif; font-size: 36px; font-weight: 700; color: var(--text); letter-spacing: -1.5px; }
+.stat-l { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+section { border-bottom: 1px solid var(--border); }
+.no-divider { border-bottom: none; }
+.container { max-width: 1200px; margin: 0 auto; padding: 100px 48px; }
+.eyebrow { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted2); margin-bottom: 20px; font-weight: 500; }
+.section-h { font-family: 'Satoshi', sans-serif; font-size: clamp(36px, 4vw, 56px); font-weight: 500; letter-spacing: -2px; color: var(--text); line-height: 1.02; margin-bottom: 64px; }
+.section-h em { font-style: normal; color: var(--muted); }
+
+.services-list { display: flex; flex-direction: column; }
+.service-row { display: grid; grid-template-columns: 60px 1fr 1fr; align-items: center; gap: 40px; padding: 32px 0; border-top: 1px solid var(--border); cursor: pointer; transition: background 0.2s; }
+.service-row.has-expand { grid-template-columns: 60px 1fr 1fr 26px; }
+.service-row:last-child { border-bottom: 1px solid var(--border); }
+.service-row:hover { background: rgba(255,255,255,0.02); margin: 0 -24px; padding-left: 24px; padding-right: 24px; }
+.service-row.has-expand::after {
+  content: "⌄";
+  grid-column: 4;
+  justify-self: end;
+  align-self: center;
+  color: var(--muted2);
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+.service-row.has-expand:hover::after { color: var(--text); }
+.service-expand {
+  grid-column: 2 / -1;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, opacity 0.25s ease;
+  color: #4b5563;
+}
+.service-expand p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #4b5563 !important;
+  line-height: 1.75;
+}
+.service-logos {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.service-logo-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.service-logo-card img {
+  max-width: 100%;
+  max-height: 52px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0.95);
+}
+.service-row.expanded .service-expand {
+  max-height: 420px;
+  opacity: 1;
+}
+.service-row.has-expand.expanded::after { transform: rotate(180deg); }
+.svc-num { font-family: 'Satoshi', sans-serif; font-size: 13px; color: var(--muted2); font-weight: 500; }
+.svc-name { font-family: 'Satoshi', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.5px; }
+.svc-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+.facility-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.facility-card { background: var(--bg2); padding: 40px; display: flex; flex-direction: column; gap: 16px; transition: background 0.2s; }
+.facility-card:hover { background: var(--bg3); }
+.fc-tag { display: inline-flex; align-items: center; background: var(--tag); border: 1px solid var(--border); border-radius: 100px; padding: 4px 12px; font-size: 11px; color: var(--muted); width: fit-content; font-weight: 500; }
+.fc-name { font-family: 'Satoshi', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.5px; }
+.fc-desc { font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+.photo-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; grid-template-rows: 260px 260px; gap: 12px; }
+.photo-cell { overflow: hidden; position: relative; background: var(--bg3); border-radius: 12px; }
+.photo-cell.tall { grid-row: span 2; }
+.photo-cell img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6) saturate(0.7); transition: all 0.6s ease; }
+.photo-cell:hover img { filter: brightness(0.8) saturate(0.9); transform: scale(1.04); }
+.photo-label {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  color: rgba(255,255,255,0.95);
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px;
+  padding: 5px 12px;
+  backdrop-filter: blur(6px);
+}
+
+.trainers-carousel {
+  margin-top: 64px;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+.trainers-carousel::-webkit-scrollbar { display: none; }
+.trainers-carousel { -ms-overflow-style: none; scrollbar-width: none; }
+.trainers-nav {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.carousel-chevron {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.carousel-chevron:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+}
+.trainer-card {
+  position: relative;
+  flex: 0 0 min(360px, 82vw);
+  min-height: 440px;
+  padding: 24px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  isolation: isolate;
+  scroll-snap-align: start;
+}
+.trainer-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.15);
+  transform: scale(1.01);
+  transition: transform 0.5s ease;
+}
+.trainer-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12,12,12,0.05) 35%, rgba(12,12,12,0.88) 100%);
+  z-index: 1;
+}
+.trainer-card:hover .trainer-photo { transform: scale(1.06); }
+.trainer-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.trainer-name { font-family: 'Satoshi', sans-serif; font-size: 38px; line-height: 0.95; font-weight: 700; color: #F0F0F0; letter-spacing: -1px; text-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+.trainer-spec {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px;
+  padding: 5px 12px;
+  backdrop-filter: blur(6px);
+}
+
+.cta-block { display: flex; flex-direction: column; align-items: flex-start; gap: 40px; }
+.cta-h { font-family: 'Satoshi', sans-serif; font-size: clamp(40px, 5vw, 72px); font-weight: 500; letter-spacing: -2.5px; color: var(--text); line-height: 1; max-width: 700px; }
+.cta-h em { font-style: normal; color: var(--muted); }
+.cta-row { display: flex; gap: 12px; }
+
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.contact-items { display: flex; flex-direction: column; }
+.contact-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 24px 0; border-bottom: 1px solid var(--border); }
+.ci-label { font-size: 12px; color: var(--muted2); letter-spacing: 1px; text-transform: uppercase; font-weight: 500; }
+.ci-value { font-size: 15px; color: var(--text); text-align: right; line-height: 1.5; }
+.form-stack { display: flex; flex-direction: column; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 12px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; font-weight: 500; }
+.field input, .field select, .field textarea { background: var(--bg2); border: 1px solid var(--border); color: var(--text); padding: 12px 16px; font-size: 14px; font-family: 'Satoshi', sans-serif; border-radius: 8px; outline: none; transition: border-color 0.2s; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: rgba(255,255,255,0.2); }
+.field input::placeholder, .field textarea::placeholder { color: var(--muted2); }
+.field textarea { height: 100px; resize: none; }
+.field select option { background: #1a1a1a; }
+
+footer { padding: 40px 48px 32px; border-top: 1px solid var(--border); }
+.footer-logo { display: inline-flex; align-items: center; margin-bottom: 20px; }
+.footer-logo img { height: 10px; width: auto; opacity: 0.82; display: block; }
+.footer-copy { margin-top: 20px; font-size: 12px; color: var(--muted2); }
+.footer-bottom { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.theme-toggle {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.theme-toggle:hover { border-color: var(--border-hover); color: var(--text); }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.on { opacity: 1; transform: none; }
+
+@media (max-width: 1024px) {
+  nav { padding: 0 20px; }
+  .hero, .container, footer { padding-left: 24px; padding-right: 24px; }
+  .hero-stats-wrap { padding-left: 24px; padding-right: 24px; }
+  .hero-tag { left: 24px; }
+  .hero-h1 { letter-spacing: -2px; }
+  .service-row { grid-template-columns: 42px minmax(0, 1fr); gap: 10px 18px; }
+  .service-row.has-expand { grid-template-columns: 42px minmax(0, 1fr) 24px; }
+  .svc-name { grid-column: 2; }
+  .svc-desc { grid-column: 1 / -1; padding-left: 42px; }
+  .service-expand { grid-column: 2; }
+  .service-row.has-expand::after { grid-column: 3; }
+  .service-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 240px 240px; }
+  .photo-cell.tall { grid-row: span 2; }
+  .trainer-card { flex-basis: min(320px, 84vw); min-height: 390px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+@media (max-width: 768px) {
+  :root { --nav-top: 12px; --nav-height: 56px; }
+  nav { padding: 0 16px; left: 12px; right: 12px; width: auto; transform: none; }
+  nav.nav-scrolled { width: auto; }
+  .nav-links { display: none; }
+  .nav-logo img { height: 10px; }
+  .nav-actions { display: none; }
+  .nav-burger { display: inline-flex; align-items: center; justify-content: center; }
+  .nav-cta { padding: 8px 14px; font-size: 12px; }
+  .hero { min-height: auto; padding: 56px 16px 0; }
+  .hero-stats-wrap { padding-left: 16px; padding-right: 16px; }
+  .hero-tag { position: static; margin-top: 24px; margin-bottom: 20px; width: fit-content; }
+  .hero-content { padding: 16px 0 48px; }
+  .hero-h1 { font-size: clamp(40px, 12vw, 64px); line-height: 0.95; margin-bottom: 24px; }
+  .hero-sub { max-width: 100%; margin-bottom: 32px; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn-white, .hero-actions .btn-outline { width: 100%; }
+  .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 20px; }
+  .hero-stat { width: auto; flex: initial; padding: 12px 0 !important; border-bottom: none; }
+  .stat-n { font-size: 28px; }
+  .container { padding: 72px 16px; }
+  .section-h { margin-bottom: 40px; letter-spacing: -1px; }
+  .service-row:hover { margin: 0; padding-left: 0; padding-right: 0; }
+  .facility-grid { border-radius: 10px; }
+  .facility-card, .trainer-card { padding: 24px; }
+  .trainer-card { min-height: 360px; }
+  .trainer-name { font-size: 30px; }
+  .photo-grid { grid-template-columns: 1fr; grid-template-rows: repeat(5, 220px); }
+  .photo-cell.tall { grid-row: span 1; }
+  .cta-block { gap: 24px; }
+  .cta-row { width: 100%; flex-direction: column; }
+  .cta-row .btn-white, .cta-row .btn-outline { width: 100%; }
+  .contact-item { flex-direction: column; gap: 8px; }
+  .ci-value { text-align: left; }
+  footer { padding: 30px 16px 24px; }
+  .footer-bottom { width: 100%; flex-direction: column; align-items: flex-start; gap: 10px; }
+}
+
+@media (max-width: 560px) {
+  .hero-eyebrow, .eyebrow { letter-spacing: 1.4px; }
+  .service-row { grid-template-columns: 34px minmax(0, 1fr); gap: 8px 14px; padding: 20px 0; }
+  .service-row.has-expand { grid-template-columns: 34px minmax(0, 1fr) 22px; }
+  .svc-num { grid-column: 1; }
+  .svc-name { grid-column: 2; }
+  .svc-desc { grid-column: 1 / -1; padding-left: 34px; }
+  .service-expand { grid-column: 1 / -1; padding-left: 34px; }
+  .service-row.has-expand::after { grid-column: 3; }
+  .svc-name { font-size: 20px; }
+  .facility-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="preload-overlay" id="preload-overlay" aria-hidden="true">
+  <div class="preload-panel top"></div>
+  <div class="preload-panel bottom"></div>
+  <div class="preload-content">
+    <div class="preload-percent" id="preload-percent">0%</div>
+    <div class="preload-label">Loading experience</div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-logo">
+    <img class="logo-light" src="assets/luxpress-dark.svg" alt="Luxpress Detailing logo" />
+    <img class="logo-dark" src="assets/luxpress-dark.svg" alt="Luxpress Detailing logo" />
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#transformations">Transformations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-cta">Contact us →</button>
+  </div>
+  <button class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">☰</button>
+  <div class="nav-mobile-menu" id="nav-mobile-menu">
+    <div class="nav-mobile-actions">
+      <button class="nav-cta">Contact us →</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-tag">Premium Car Wash And Detailing</div>
+  <div class="hero-content">
+    <h1 class="hero-h1">Your Car Has Never<br><em>Been That Clean</em></h1>
+    <p class="hero-sub">Experience premium car wash and car detailing in South Melbourne with Luxpress Detailing.</p>
+    <div class="hero-actions">
+      <a class="btn-white" href="#services">Discover</a>
+      <button class="btn-outline">Contact us</button>
+    </div>
+  </div>
+</section>
+
+<section class="reveal no-divider" id="services">
+  <div class="container" style="padding-bottom:0">
+    <div class="eyebrow">Our services</div>
+    <h2 class="section-h">Premium car wash & <em>detailing</em></h2>
+    <div class="services-list" style="padding-bottom:60px">
+      <div class="service-row">
+        <span class="svc-num">01</span>
+        <span class="svc-name">Premium Car Wash</span>
+        <span class="svc-desc">Professional car wash service with high-quality products for a spotless finish.</span>
+      </div>
+      <div class="service-row"><span class="svc-num">02</span><span class="svc-name">Car Detailing</span><span class="svc-desc">Detailed exterior and interior care to restore and protect your vehicle.</span></div>
+      <div class="service-row" id="one-recovery-row">
+        <span class="svc-num">03</span>
+        <span class="svc-name">Our Philosophy</span>
+        <span class="svc-desc">Every car deserves to look its best with premium products and professional care.</span>
+        <div class="service-expand">
+          <p>At Luxpress Detailing, located in South Melbourne, we believe that every car deserves to look its best.</p>
+          <p>That's why we use only the highest quality products and equipment during our premium car wash services.</p>
+          <p>Our goal is to ensure your vehicle receives the best care possible.</p>
+        </div>
+      </div>
+      <div class="service-row" id="powerbar-row">
+        <span class="svc-num">04</span>
+        <span class="svc-name">Stunning Transformations</span>
+        <span class="svc-desc">Our stunning transformations in car detailing (1/6 showcased on the original website).</span>
+        <div class="service-expand">
+          <p>See how we transform vehicles with premium detailing and careful finishing.</p>
+          <p>From wash to complete detailing, each vehicle gets tailored treatment.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="reveal">
+  <div class="container" style="padding-top:0; padding-bottom:0">
+    <div class="photo-grid">
+      <div class="photo-cell tall"><img src="assets/detailing-replacement.png" alt="Car detailing exterior finish" /><span class="photo-label">Exterior detailing</span></div>
+      <div class="photo-cell"><img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=600&q=80" alt="Car wash foam process" /><span class="photo-label">Premium wash</span></div>
+      <div class="photo-cell"><img src="assets/interior-care-replacement.png" alt="Car interior detailing" /><span class="photo-label">Interior care</span></div>
+      <div class="photo-cell"><img src="assets/paint-correction-replacement.png" alt="Car polishing process" /><span class="photo-label">Paint correction</span></div>
+      <div class="photo-cell"><img src="assets/final-shine-replacement.png" alt="Premium vehicle finish" /><span class="photo-label">Final shine</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="reveal" id="about">
+  <div class="container">
+    <div class="eyebrow">About luxpress detailing</div>
+    <h2 class="section-h">Our <em>philosophy</em></h2>
+    <div class="facility-grid">
+      <div class="facility-card"><span class="fc-tag">Quality first</span><div class="fc-name">Premium products</div><p class="fc-desc">We use high-quality detailing products and equipment for reliable, consistent results.</p></div>
+      <div class="facility-card"><span class="fc-tag">Care</span><div class="fc-name">Detail-focused service</div><p class="fc-desc">Every vehicle receives careful attention from wash to finishing touch.</p></div>
+      <div class="facility-card"><span class="fc-tag">Location</span><div class="fc-name">South Melbourne</div><p class="fc-desc">Conveniently located at 476 City Road, South Melbourne VIC, Australia.</p></div>
+      <div class="facility-card"><span class="fc-tag">Hours</span><div class="fc-name">Open today</div><p class="fc-desc">09:30 am - 06:00 pm, with on-site support during business hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="transformations">
+  <div class="container">
+    <div>
+      <div class="eyebrow">Gallery</div>
+      <h2 class="section-h" style="margin-bottom:0">Stunning <em>transformations.</em></h2>
+    </div>
+    <div class="trainers-carousel">
+      <div class="trainer-card">
+        <img class="trainer-photo" src="assets/ba-new-1.png" alt="Before and after detailing result 1"/>
+        <div class="trainer-meta">
+          <div class="trainer-spec">Before / After</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img class="trainer-photo" src="assets/ba-new-2.png" alt="Before and after detailing result 2"/>
+        <div class="trainer-meta">
+          <div class="trainer-spec">Before / After</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img class="trainer-photo" src="assets/ba-new-3.png" alt="Before and after detailing result 3"/>
+        <div class="trainer-meta">
+          <div class="trainer-spec">Before / After</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img class="trainer-photo" src="assets/ba-new-4.png" alt="Before and after detailing result 4"/>
+        <div class="trainer-meta">
+          <div class="trainer-spec">Before / After</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img class="trainer-photo" src="assets/ba-new-5.png" alt="Before and after detailing result 5"/>
+        <div class="trainer-meta">
+          <div class="trainer-spec">Before / After</div>
+        </div>
+      </div>
+      <div class="trainer-card">
+        <img class="trainer-photo" src="assets/ba-new-6.png" alt="Before and after detailing result 6"/>
+        <div class="trainer-meta">
+          <div class="trainer-spec">Before / After</div>
+        </div>
+      </div>
+    </div>
+    <div class="trainers-nav">
+      <button class="carousel-chevron" id="trainers-prev" aria-label="Previous transformations">‹</button>
+      <button class="carousel-chevron" id="trainers-next" aria-label="Next transformations">›</button>
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="story">
+  <div class="container cta-block">
+    <h2 class="cta-h">Better yet, see us <em>in person</em></h2>
+    <p class="hero-sub" style="margin-bottom:0; max-width:820px; color:var(--muted);">We love our customers and invite you to experience our premium car wash services. Feel free to visit us during normal business hours for exceptional car detailing in South Melbourne, including our luxpress detailing options.</p>
+    <div class="cta-row">
+      <button class="btn-white">Get directions</button>
+      <button class="btn-outline">Call now</button>
+    </div>
+  </div>
+</section>
+
+<section class="reveal" id="contact">
+  <div class="container">
+    <div class="eyebrow">Contact us</div>
+    <h2 class="section-h">Drop us a <em>line</em></h2>
+    <div class="contact-grid">
+      <div class="contact-items">
+        <div class="contact-item"><span class="ci-label">Business</span><span class="ci-value">luxpress detailing</span></div>
+        <div class="contact-item"><span class="ci-label">Address</span><span class="ci-value">476 City Road, South Melbourne VIC, Australia</span></div>
+        <div class="contact-item"><span class="ci-label">Phone</span><span class="ci-value">0432 001 068</span></div>
+        <div class="contact-item"><span class="ci-label">Hours</span><span class="ci-value">Open today: 09:30 am - 06:00 pm</span></div>
+        <div class="contact-item"><span class="ci-label">Directions</span><span class="ci-value">Get directions</span></div>
+      </div>
+      <div class="form-stack">
+        <div class="field"><label>Name</label><input type="text" placeholder="Your name" /></div>
+        <div class="field"><label>Email*</label><input type="email" placeholder="your@email.com" /></div>
+        <div class="field"><label>Phone number</label><input type="text" placeholder="04xx xxx xxx" /></div>
+        <div class="field"><label>Message</label><textarea placeholder="Tell us what your vehicle needs..."></textarea></div>
+        <button class="btn-white" style="width:100%; padding:14px">Send →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <img class="logo-light" src="assets/luxpress-dark.svg" alt="Luxpress Detailing logo" />
+    <img class="logo-dark" src="assets/luxpress-dark.svg" alt="Luxpress Detailing logo" />
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">Copyright © 2026 luxpress detailing - All Rights Reserved.<br />Designed by Gust Design Agency</div>
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">Dark mode</button>
+  </div>
+</footer>
+
+<script>
+document.body.classList.add('site-preloading');
+const preloadOverlay = document.getElementById('preload-overlay');
+const preloadPercent = document.getElementById('preload-percent');
+
+if (preloadOverlay && preloadPercent) {
+  const duration = 1700;
+  const startTime = performance.now();
+  const animatePreload = (now) => {
+    const progress = Math.min((now - startTime) / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const value = Math.round(eased * 100);
+    preloadPercent.textContent = `${value}%`;
+    if (progress < 1) {
+      requestAnimationFrame(animatePreload);
+      return;
+    }
+    preloadOverlay.classList.add('opening');
+    setTimeout(() => {
+      preloadOverlay.classList.add('done');
+      document.body.classList.remove('site-preloading');
+      setTimeout(() => {
+        preloadOverlay.remove();
+      }, 500);
+    }, 450);
+  };
+  requestAnimationFrame(animatePreload);
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+const navEl = document.querySelector('nav');
+const navBurger = document.getElementById('nav-burger');
+const navMobileMenu = document.getElementById('nav-mobile-menu');
+const onScroll = () => {
+  if (!navEl) return;
+  navEl.classList.toggle('nav-scrolled', window.scrollY > 24);
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+const themeToggle = document.getElementById('theme-toggle');
+const applyTheme = (isDark) => {
+  document.body.classList.toggle('dark-mode', isDark);
+  if (themeToggle) themeToggle.textContent = isDark ? 'Light mode' : 'Dark mode';
+};
+const savedTheme = localStorage.getItem('luxpress-theme');
+applyTheme(savedTheme === 'dark');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const isDark = !document.body.classList.contains('dark-mode');
+    applyTheme(isDark);
+    localStorage.setItem('luxpress-theme', isDark ? 'dark' : 'light');
+  });
+}
+
+if (navEl && navBurger && navMobileMenu) {
+  navBurger.addEventListener('click', () => {
+    const isOpen = navEl.classList.toggle('mobile-open');
+    navBurger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  document.addEventListener('click', (event) => {
+    if (!navEl.contains(event.target)) {
+      navEl.classList.remove('mobile-open');
+      navBurger.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
+const trainersCarousel = document.querySelector('.trainers-carousel');
+const trainersPrev = document.getElementById('trainers-prev');
+const trainersNext = document.getElementById('trainers-next');
+
+if (trainersCarousel && trainersPrev && trainersNext) {
+  const scrollStep = () => Math.min(320, trainersCarousel.clientWidth * 0.8);
+  trainersPrev.addEventListener('click', () => {
+    trainersCarousel.scrollBy({ left: -scrollStep(), behavior: 'smooth' });
+  });
+  trainersNext.addEventListener('click', () => {
+    trainersCarousel.scrollBy({ left: scrollStep(), behavior: 'smooth' });
+  });
+}
+
+const expandableServiceRows = document.querySelectorAll('.service-row');
+expandableServiceRows.forEach((row) => {
+  if (!row.querySelector('.service-expand')) return;
+  row.classList.add('has-expand');
+  row.addEventListener('click', () => {
+    row.classList.toggle('expanded');
+  });
+});
+
+const countUpElements = document.querySelectorAll('.count-up');
+const formatCounterValue = (value, format, suffix) => {
+  if (format === 'number') {
+    return `${Math.round(value).toLocaleString('en-US')}${suffix || ''}`;
+  }
+  return `${Math.round(value)}${suffix || ''}`;
+};
+const animateCounters = () => {
+  countUpElements.forEach((element) => {
+    if (element.dataset.animated === 'true') return;
+    element.dataset.animated = 'true';
+    const target = Number(element.dataset.count || 0);
+    const format = element.dataset.format || 'number';
+    const suffix = element.dataset.suffix || '';
+    const duration = 1300;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = target * eased;
+      element.textContent = formatCounterValue(current, format, suffix);
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+};
+
+const heroStatsSection = document.querySelector('.hero-stats-section');
+if (heroStatsSection && countUpElements.length) {
+  const statsObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        animateCounters();
+        observer.disconnect();
+      }
+    });
+  }, { threshold: 0.35 });
+  statsObserver.observe(heroStatsSection);
+}
+</script>
+</body>
+</html>
